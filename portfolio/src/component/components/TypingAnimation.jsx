@@ -1,13 +1,13 @@
 import React from "react";
 import { TypeAnimation } from "react-type-animation";
+
 const TypingAnimation = () => {
   return (
-    <div>
+    <div style={{ width: "100%", overflow: "hidden" }}>
       <TypeAnimation
         sequence={[
-          // Same substring at the start will only be typed out once, initially
           "I am a Python developer",
-          1000, // wait 1s before replacing "Mice" with "Hamsters"
+          1000,
           "I am a MERN Stack developer",
           1000,
           "I am a FullStack Web developer",
@@ -17,7 +17,12 @@ const TypingAnimation = () => {
         ]}
         wrapper="span"
         speed={50}
-        style={{ fontSize: "2em", display: "inline-block" }}
+        style={{
+          /* Scales dynamically between 1.1rem (mobile) and 2rem (desktop) */
+          fontSize: "clamp(1.1rem, 4.5vw, 2rem)",
+          display: "inline-block",
+          whiteSpace: "nowrap",
+        }}
         repeat={Infinity}
       />
     </div>
